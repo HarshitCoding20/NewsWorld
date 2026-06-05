@@ -26,7 +26,7 @@ export class News extends Component {
 
   async updateNews(){
     console.log("cdm");
-    const url = `https://newsapi.org/v2/top-headlines?country=${this.props.country}&category=${this.props.category}&apiKey=e6291b316e3d4afe8f14a276e4ccc195&page=${this.state.page}&pageSize=${this.props.pageSize}`;
+    const url = `https://newsapi.org/v2/top-headlines?country=${this.props.country}&category=${this.props.category}&apiKey=${process.env.REACT_APP_NEWS_API_KEY}&page=${this.state.page}&pageSize=${this.props.pageSize}`;
     this.setState({loading:true});
     let data = await fetch(url);
     let parsedData = await data.json();
@@ -38,7 +38,7 @@ export class News extends Component {
   }
   async componentDidMount(){
     // console.log("cdm");
-    // let url = `https://newsapi.org/v2/top-headlines?country=${this.props.country}&category=${this.props.category}&apiKey=e6291b316e3d4afe8f14a276e4ccc195&page=1&pageSize=${this.props.pageSize}`;
+    // let url = `https://newsapi.org/v2/top-headlines?country=${this.props.country}&category=${this.props.category}&apiKey=${process.env.REACT_APP_NEWS_API_KEY}&page=1&pageSize=${this.props.pageSize}`;
     // this.setState({loading:true});
     // let data = await fetch(url);
     // let parsedData = await data.json();
@@ -52,7 +52,7 @@ export class News extends Component {
    handlePrevBtn = async ()=>{
     // console.log("Previous click");
 
-    // let url = `https://newsapi.org/v2/top-headlines?country=${this.props.country}&category=${this.props.category}&apiKey=e6291b316e3d4afe8f14a276e4ccc195&page=${this.state.page - 1}&pageSize=${this.props.pageSize}`;
+    // let url = `https://newsapi.org/v2/top-headlines?country=${this.props.country}&category=${this.props.category}&apiKey=${process.env.REACT_APP_NEWS_API_KEY}&page=${this.state.page - 1}&pageSize=${this.props.pageSize}`;
     //  this.setState({loading:true});
     // let data = await fetch(url);
     // let parsedData = await data.json();
@@ -72,7 +72,7 @@ export class News extends Component {
   handleNextBtn =  async ()=>{
     //   console.log("Next clixk");
     // if(this.state.page + 1 <= Math.ceil(this.state.totalResults / this.props.pageSize)){
-    //   let url = `https://newsapi.org/v2/top-headlines?country=${this.props.country}&category=${this.props.category}&apiKey=e6291b316e3d4afe8f14a276e4ccc195&page=${this.state.page + 1}&pageSize=${this.props.pageSize}`;
+    //   let url = `https://newsapi.org/v2/top-headlines?country=${this.props.country}&category=${this.props.category}&apiKey=${process.env.REACT_APP_NEWS_API_KEY}&page=${this.state.page + 1}&pageSize=${this.props.pageSize}`;
     //   this.setState({loading:true});
     // let data = await fetch(url);
     // let parsedData = await data.json();
